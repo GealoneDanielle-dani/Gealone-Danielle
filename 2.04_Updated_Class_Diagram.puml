@@ -1,0 +1,142 @@
+@startuml
+ title Jollibee Smart Serve — Current Extracted Source
+ left to right direction
+ skinparam classAttributeIconSize 0
+ skinparam shadowing false
+ skinparam linetype ortho
+
+ class Customer {
+   - customerId: int
+   - name: String
+   - contact: String
+   + Customer(customerId: int, name: String, contact: String)
+   + getCustomerId(): int
+   + getName(): String
+   + getContact(): String
+   + placeOrder(): void
+   + makeReservation(): void
+   + checkOrderStatus(order: Order): void
+ }
+
+ class Menu {
+   - menuId: int
+   - title: String
+   - items: List<MenuItem>
+   + Menu(menuId: int, title: String)
+   + getMenuId(): int
+   + getTitle(): String
+   + getItems(): List<MenuItem>
+   + addItem(item: MenuItem): void
+   + removeItem(itemId: int): boolean
+   + displayMenu(): void
+ }
+
+ class MenuItem {
+   - itemId: int
+   - name: String
+   - category: String
+   - price: double
+   + MenuItem(itemId: int, name: String, category: String, price: double)
+   + getItemId(): int
+   + getName(): String
+   + getCategory(): String
+   + getPrice(): double
+   + getDetails(): String
+ }
+
+ class Order {
+   - orderId: int
+   - orderDate: LocalDate
+   - type: String
+   - status: String
+   - totalAmount: double
+   - items: List<OrderItem>
+   + Order(orderId: int, orderDate: LocalDate, type: String, status: String)
+   + getOrderId(): int
+   + getOrderDate(): LocalDate
+   + getType(): String
+   + getStatus(): String
+   + getTotalAmount(): double
+   + getItems(): List<OrderItem>
+   + addItem(item: OrderItem): void
+   + calculateTotal(): double
+   + updateStatus(newStatus: String): void
+   - setType(type: String): void
+   - setStatus(status: String): void
+ }
+
+ class OrderItem {
+   - itemId: int
+   - quantity: int
+   - subtotal: double
+   + OrderItem(itemId: int, quantity: int, subtotal: double)
+   + getItemId(): int
+   + getQuantity(): int
+   + getSubtotal(): double
+ }
+
+ class Payment {
+   - paymentId: int
+   - method: String
+   - amount: double
+   + Payment(paymentId: int, method: String, amount: double)
+   + getPaymentId(): int
+   + getMethod(): String
+   + getAmount(): double
+   + processPayment(): void
+ }
+
+ class Receipt {
+   - receiptId: int
+   - orderId: int
+   - totalAmount: double
+   + Receipt(receiptId: int, orderId: int, totalAmount: double)
+   + getReceiptId(): int
+   + getOrderId(): int
+   + getTotalAmount(): double
+   + generateReceipt(): void
+ }
+
+ class Reservation {
+   - reservationId: int
+   - date: LocalDate
+   - time: LocalTime
+   - contactNumber: String
+   - status: String
+   + Reservation(reservationId: int, date: LocalDate, time: LocalTime, contactNumber: String, status: String)
+   + getReservationId(): int
+   + getDate(): LocalDate
+   + getTime(): LocalTime
+   + getContactNumber(): String
+   + getStatus(): String
+   + reserveOrder(): void
+   + cancelReservation(): void
+ }
+
+ class Staff {
+   - staffId: int
+   - name: String
+   - role: String
+   + Staff(staffId: int, name: String, role: String)
+   + getStaffId(): int
+   + getName(): String
+   + getRole(): String
+   + manageOrders(order: Order, newStatus: String): void
+   + manageMenu(menu: Menu, item: MenuItem): void
+   + manageReservations(reservation: Reservation): void
+ }
+
+ Menu "1" o-- "0..*" MenuItem : items
+ Order "1" o-- "0..*" OrderItem : items
+ Customer ..> Order : checks status
+ Staff ..> Order : manages
+ Staff ..> Menu : manages
+ Staff ..> MenuItem : manages
+ Staff ..> Reservation : manages
+
+ note bottom
+   Relationships reflect the extracted Java source.
+   Receipt stores orderId as an int; OrderItem stores itemId as an int.
+   Neither class holds a MenuItem, Payment, or Order object reference.
+ end note
+@enduml
